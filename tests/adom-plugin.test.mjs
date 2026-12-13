@@ -36,6 +36,11 @@ test("reads products from the public API and skips unusable ones", () => {
 test("only shows photos hosted by Adom", () => {
   assert.equal(products[1].image, ORIGIN + "/api/media/a.jpg");
   assert.equal(products[2].image, null);
+  const image = (value) => parseAdomProducts({ products: [item({ image: value })] }, ORIGIN)[0].image;
+  assert.equal(image("seller-product-media/7/photo.jpg"), ORIGIN + "/api/media/seller-product-media/7/photo.jpg");
+  assert.equal(image(ORIGIN + "/api/media/b.png"), ORIGIN + "/api/media/b.png");
+  assert.equal(image("//tracker.example/a.jpg"), null);
+  assert.equal(image("javascript:alert(1)"), null);
 });
 
 test("filters by keyword, place and price", () => {

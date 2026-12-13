@@ -41,7 +41,10 @@ function amount(value: unknown): number | null {
 function productImage(value: unknown, origin: string): string | null {
   if (typeof value !== "string" || !value.trim()) return null;
   try {
-    const url = new URL(value.trim(), origin);
+    const address = value.trim();
+    // Adom also stores photos as a bare file key and serves those from /api/media, as its own storefront does.
+    // const url = new URL(value.trim(), origin);
+    const url = new URL(/^(?:[a-z][a-z0-9+.-]*:|\/)/i.test(address) ? address : "/api/media/" + address, origin);
     const trusted = url.origin === new URL(origin).origin || (url.protocol === "https:" && url.hostname.endsWith(".xedruo.com"));
     return trusted ? url.toString() : null;
   } catch {
